@@ -735,6 +735,33 @@
       color: var(--gold)
     }
 
+    .gift {
+      margin: 0 auto;
+      max-width: 26em;
+      padding: 20px 18px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--tile)
+    }
+
+    .gift-h {
+      margin: 0 0 8px;
+      font: 600 15px 'El Messiri', sans-serif;
+      color: var(--gold)
+    }
+
+    .gift-t {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.95
+    }
+
+    .gift-from {
+      margin: 12px 0 0;
+      font: 700 21px 'Aref Ruqaa', Amiri, serif;
+      color: var(--wine)
+    }
+
     .sample {
       max-width: 540px;
       margin: 16px auto 0;
@@ -989,6 +1016,15 @@
       <p class="closing" id="closing"></p>
       <p class="closing-en" id="closingEn" lang="en"></p>
       <p class="sign" id="sign"></p>
+
+      <div id="giftWrap" hidden>
+        <div class="rule"><i></i></div>
+        <section class="gift" aria-labelledby="giftH">
+          <h2 class="gift-h" id="giftH">إهداء خاص</h2>
+          <p class="gift-t" id="giftText"></p>
+          <p class="gift-from" id="giftFrom"></p>
+        </section>
+      </div>
     </article>
     <p class="sample" id="sample" hidden>البيانات دي تجريبية للعرض، غيّرها من CONFIG في أول السكربت</p>
   </main>
@@ -1011,13 +1047,14 @@
                          لو فاضي، زرار "هحضر" بيشكر الضيف بس.
          - siteUrl: لينك الموقع بعد الرفع (بيتبعت مع زرار المشاركة). لو فاضي، بياخد لينك الصفحة نفسها.
          - musicUrl: ملف موسيقى جنب الصفحة (زي "music.mp3"). لو فاضي، زرار الموسيقى بيختفي.
+         - dedication: إهداء خاص بيظهر في آخر الدعوة. لو text فاضي، الإهداء بيختفي.
          - لينك باسم كل ضيف: ضيف  ?to=اسم_الضيف  في آخر اللينك
       ========================================================================= */
       const CONFIG = {
         sample: false,
         label: "دعوة عقد قران",
-        groom: { title: "", name: "مصطفى شالمه", en: "MOSTAFA SHALMA" },
-        bride: { title: "", name: "سلمى قطقاط", en: "SALMA KOTKAT" },
+        groom: { title: "", name: "مصطفى أحمد", en: "MOSTAFA AHMED" },
+        bride: { title: "", name: "سلمى أسامه", en: "SALMA OSAMA" },
         invite: "دعوة عقد قران",
         rsvpFor: "كتب كتاب",
         events: [
@@ -1047,7 +1084,11 @@
         musicUrl: "",
         closing: "الأهل والأحباب، وجودكم معنا هو تمام فرحتنا",
         closingEn: "Your presence will make our happiness complete.",
-        sign: "أهل العروسين"
+        sign: "أهل العروسين",
+        dedication: {
+          text: "عمو مصطفى حبيبي، ألف مبروك! ربنا يتمم لك على خير ويسعدك أنت وطنط سلمى، ويجعل بيتكم مليان فرحة ومحبة",
+          from: "ابن أخوك حبيبك، عمر محمود شالمه"
+        }
       };
       /* ===================================================================== */
 
@@ -1079,6 +1120,11 @@
       $('closing').textContent = CONFIG.closing;
       $('closingEn').textContent = CONFIG.closingEn;
       $('sign').textContent = CONFIG.sign;
+      if (CONFIG.dedication && CONFIG.dedication.text) {
+        $('giftText').textContent = CONFIG.dedication.text;
+        $('giftFrom').textContent = CONFIG.dedication.from || '';
+        $('giftWrap').hidden = false;
+      }
       if (CONFIG.sample) $('sample').hidden = false;
 
       /* ---- programme ---- */
